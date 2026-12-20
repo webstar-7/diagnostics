@@ -310,6 +310,25 @@ details.gd[open]>summary::before{transform:rotate(45deg)}
 <div id="toast-root" aria-live="polite"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script>window.NT_CLOUD={"app": "diagnostics", "product": "Diagnostics", "buyUrl": "https://nyansatek.systems/product-diagnostics.html", "price": {"standard": 500, "yearly": 5000}};</script>
+<script>
+/* NYANSATEK sign-in reel: the looping film on the sign-in page (tall cut on computers, square on phones). */
+(function(){
+  var wide=matchMedia('(min-width: 821px)'),still=matchMedia('(prefers-reduced-motion: reduce)'),vid=null;
+  window.ntMountReel=function(){
+    var l=document.querySelector('#login .login-l');if(!l)return;
+    var app=(window.NT_CLOUD&&NT_CLOUD.app)||'app',b='assets/'+app+'-reel'+(wide.matches?'-tall':'');
+    if(!l.classList.contains('has-reel')){
+      var a=document.createElement('div');a.className='reel-a11y';while(l.firstChild)a.appendChild(l.firstChild);
+      l.classList.add('has-reel');
+      if(!vid){vid=document.createElement('video');vid.muted=true;vid.loop=true;vid.playsInline=true;vid.setAttribute('playsinline','');vid.setAttribute('aria-hidden','true');vid.tabIndex=-1;vid.preload='metadata';}
+      l.appendChild(vid);l.appendChild(a);
+    }
+    if(vid.dataset.cut!==b){vid.dataset.cut=b;vid.poster=b+'.jpg';if(!still.matches)vid.src=b+'.mp4';else vid.removeAttribute('src');}
+    if(!still.matches){var p=vid.play();if(p&&p.catch)p.catch(function(){});}
+  };
+  wide.addEventListener('change',function(){window.ntMountReel();});
+})();
+</script>
 <script src="cloud.js"></script>
 <script>
 (function(){
