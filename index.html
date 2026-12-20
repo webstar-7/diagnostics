@@ -1194,7 +1194,7 @@ function orderModal(o,after){
 const COLS=[['ordered','Waiting for sample'],['collected','In the lab'],['resulted','Waiting for approval'],['approved','Ready to release']];
 function chipsFor(o){return o.items.map(i=>'<span class="badge b-'+ST_T[i.st]+'" title="'+esc(ST_L[i.st])+'" style="margin:2px 4px 0 0;display:inline-block">'+esc(i.name.replace(/\s*\(.*\)$/,''))+(overdue(o,i)?' \u23F0':'')+'</span>').join('');}
 
-const NT_GUIDE_ROLES={},NT_GUIDE_DEFAULT='';
+const NT_GUIDE_ROLES={"Front desk": "diagnostics-frontdesk", "Scientist": "diagnostics-lab", "Approver": "diagnostics-lab"},NT_GUIDE_DEFAULT='diagnostics-admin';
 
 /* ---------- demo data: a week of a busy centre, with today's work at every stage ---------- */
 function makeSeed(K){
@@ -1453,7 +1453,24 @@ function ntManualBind(el){
  el.querySelectorAll('[data-go]').forEach(b=>{b.onclick=()=>{K.go(b.dataset.go);window.scrollTo(0,0);};});
  el.querySelectorAll('[data-jump]').forEach(a=>{a.onclick=ev=>{ev.preventDefault();const d=document.getElementById('gd-'+a.dataset.jump);if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'});}};});
 }
-function ntHowto(el){el.innerHTML=ntManual();ntManualBind(el);}
+function ntHowto(el){
+  const e=K.esc;
+  el.innerHTML=K.empty('Loading the guides\u2026');
+  fetch('assets/guides/guides.json').then(r=>r.json()).then(G=>{
+   const u=K.user()||{};const mine=(u.isOwner?null:NT_GUIDE_ROLES[u.role])||NT_GUIDE_DEFAULT;
+   let cur=mine;
+   const draw=()=>{
+    const g=G.find(x=>x.id===cur)||G[0];
+    el.innerHTML='<div class="card" style="padding:14px"><video controls playsinline preload="none" poster="assets/guides/'+g.id+'.jpg" style="width:100%;border-radius:10px;background:#000;aspect-ratio:16/9;display:block" aria-label="Video guide: '+e(g.app)+' for '+e(g.user)+'"><source src="assets/guides/'+g.id+'.mp4" type="video/mp4"></video>'+
+     '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px"><div><b>'+e(g.app)+' \u2014 for '+e(g.user)+'</b><div class="small muted">'+e(g.helpLine||'')+'</div></div>'+
+     (G.length>1?'<div class="chips">'+G.map(x=>'<button type="button" class="'+(x.id===cur?'on':'')+'" data-g="'+x.id+'">'+e(x.user)+'</button>').join('')+'</div>':'')+'</div></div>'+
+     ntManual();
+    ntManualBind(el);
+    el.querySelectorAll('[data-g]').forEach(b=>{b.onclick=()=>{cur=b.dataset.g;draw();window.scrollTo(0,0);};});
+   };
+   draw();
+  }).catch(()=>{el.innerHTML='<div class="card">'+K.empty('The videos need the internet the first time','The written guide is below.')+'</div>'+ntManual();ntManualBind(el);});
+}
 
 const APP_CONFIG={
  cloudSeed(K){return {tests:defaultTests()};},

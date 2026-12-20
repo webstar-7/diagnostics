@@ -1,0 +1,226 @@
+[
+ {
+  "id": "diagnostics-admin",
+  "app": "NYANSATEK Diagnostics",
+  "user": "Administrators & Owners",
+  "helpLine": "Lab setup · Requests · Results · Approval · Release · Doctors · Staff",
+  "sections": [
+   {
+    "title": "Signing in",
+    "steps": [
+     {
+      "label": "Sign in with your email and the password we sent you"
+     },
+     {
+      "label": "Choose your own password the first time"
+     },
+     {
+      "label": "Forgot it? Tap Forgot password"
+     }
+    ]
+   },
+   {
+    "title": "Setting up your centre",
+    "steps": [
+     {
+      "label": "Lab setup → Test catalogue: your prices"
+     },
+     {
+      "label": "Report settings: your note, and hold until paid"
+     },
+     {
+      "label": "Referring doctors: commission and statements"
+     },
+     {
+      "label": "Reagents and stock: receive and use"
+     }
+    ]
+   },
+   {
+    "title": "A new request",
+    "steps": [
+     {
+      "label": "Worklist → New request: patient, referrer, who pays"
+     },
+     {
+      "label": "Tick the tests on their form. The total adds up"
+     },
+     {
+      "label": "Take samples: one barcode label per tube"
+     }
+    ]
+   },
+   {
+    "title": "Entering results",
+    "steps": [
+     {
+      "label": "Scan the label, or tap Enter results"
+     },
+     {
+      "label": "Type each result: High and Low flag themselves"
+     },
+     {
+      "label": "Scans and ECGs: edit the ready-made report"
+     }
+    ]
+   },
+   {
+    "title": "Approving results",
+    "steps": [
+     {
+      "label": "Approver: check every result, then Approve"
+     },
+     {
+      "label": "Something wrong? Send back with a note"
+     }
+    ]
+   },
+   {
+    "title": "Releasing results and payments",
+    "steps": [
+     {
+      "label": "Ready to release → Release: print, and text"
+     },
+     {
+      "label": "Part paid? Take payment later"
+     },
+     {
+      "label": "Insurers: print the claim list"
+     }
+    ]
+   },
+   {
+    "title": "Staff logins and your plan",
+    "steps": [
+     {
+      "label": "Settings → Users → Add user"
+     },
+     {
+      "label": "Each role sees only its own screens"
+     },
+     {
+      "label": "Someone leaves? Edit → switch them off"
+     },
+     {
+      "label": "Your plan: renew from Settings"
+     }
+    ]
+   },
+   {
+    "title": "No internet? Keep working",
+    "steps": [
+     {
+      "label": "Offline: keep working, it catches up later"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "diagnostics-frontdesk",
+  "app": "NYANSATEK Diagnostics",
+  "user": "Front Desk",
+  "helpLine": "New requests · Labels · Payments · Release",
+  "sections": [
+   {
+    "title": "Signing in",
+    "steps": [
+     {
+      "label": "Sign in with the username the owner gave you"
+     },
+     {
+      "label": "Choose your own password the first time"
+     }
+    ]
+   },
+   {
+    "title": "A new request",
+    "steps": [
+     {
+      "label": "Worklist → New request: patient, referrer, who pays"
+     },
+     {
+      "label": "Tick the tests on their form. The total adds up"
+     },
+     {
+      "label": "Take samples: one barcode label per tube"
+     }
+    ]
+   },
+   {
+    "title": "Releasing results and payments",
+    "steps": [
+     {
+      "label": "Ready to release → Release: print, and text"
+     },
+     {
+      "label": "Part paid? Take payment later"
+     },
+     {
+      "label": "Insurers: print the claim list"
+     }
+    ]
+   },
+   {
+    "title": "No internet? Keep working",
+    "steps": [
+     {
+      "label": "Offline: keep working, it catches up later"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "diagnostics-lab",
+  "app": "NYANSATEK Diagnostics",
+  "user": "Scientists & Approvers",
+  "helpLine": "Results · Normal ranges · Scan reports · Approval",
+  "sections": [
+   {
+    "title": "Signing in",
+    "steps": [
+     {
+      "label": "Sign in with the username the owner gave you"
+     },
+     {
+      "label": "Choose your own password the first time"
+     }
+    ]
+   },
+   {
+    "title": "Entering results",
+    "steps": [
+     {
+      "label": "Scan the label, or tap Enter results"
+     },
+     {
+      "label": "Type each result: High and Low flag themselves"
+     },
+     {
+      "label": "Scans and ECGs: edit the ready-made report"
+     }
+    ]
+   },
+   {
+    "title": "Approving results",
+    "steps": [
+     {
+      "label": "Approver: check every result, then Approve"
+     },
+     {
+      "label": "Something wrong? Send back with a note"
+     }
+    ]
+   },
+   {
+    "title": "No internet? Keep working",
+    "steps": [
+     {
+      "label": "Offline: keep working, it catches up later"
+     }
+    ]
+   }
+  ]
+ }
+]
