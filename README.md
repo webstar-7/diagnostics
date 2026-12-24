@@ -1,7 +1,7 @@
 # NYANSATEK Diagnostics
 
 For laboratories and diagnostic centres: test requests and billing, sample barcode labels, results with normal ranges and High/Low flags, approval by a senior scientist or radiologist, printed reports, results-ready texts, referring doctors and commission, insurers, and reagent stock.
-Served at https://webstar-7.github.io/diagnostics/ and sold through https://nyansatek.systems/product-diagnostics.html (GH₵500/month, GH₵5,000/year).
+Served at https://diagnostics.nyansatek.systems/ and sold through https://nyansatek.systems/product-diagnostics.html (GH₵500/month, GH₵5,000/year).
 
 - **Live edition** (default): owners sign in with their email, staff with a username the owner creates in Settings › Users.
   Roles: Administrator, Front desk (requests, payments, release), Scientist (samples and results), Approver (checks and approves results).
