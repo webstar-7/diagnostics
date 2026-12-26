@@ -349,12 +349,12 @@ const DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const fmtDate=s=>{if(!s)return '\u2014';const d=parse(s);return d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear();};
 const fmtDay=s=>{const d=parse(s);return DOW[d.getDay()]+' '+d.getDate()+' '+MON[d.getMonth()];};
 const nowTime=()=>{const d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes());};
-const money=n=>'GH\u20B5'+Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const LOC=()=>window.NT_LOC||{s:'GH\u20B5',d:2}; const CURS=()=>LOC().s.trim(); const money=n=>{const c=LOC();return c.s+Number(n||0).toLocaleString('en-US',{minimumFractionDigits:c.d,maximumFractionDigits:c.d});};
 const sum=(a,f)=>a.reduce((s,x)=>s+(f?f(x):x),0);
 const firstName=n=>{n=String(n||'').replace(/^((mr|mrs|ms|dr|pharm|rev|pastor|elder|nurse|madam|hon|prof|deaconess|deacon)\.?\s+)+/i,'');return n.split(/\s+/)[0]||'';};
 const initials=n=>String(n||'?').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
 const hex2rgba=(h,a)=>{const n=parseInt(h.slice(1),16);return 'rgba('+(n>>16)+','+((n>>8)&255)+','+(n&255)+','+a+')';};
-Object.assign(K,{firstName,esc,pad,today,addDays,diffDays,fmtDate,fmtDay,nowTime,money,sum,initials,dstr,parse});
+Object.assign(K,{firstName,esc,pad,today,addDays,diffDays,fmtDate,fmtDay,nowTime,money,sum,initials,dstr,parse,cur:CURS});
 K.rng=seed=>{let s=(seed>>>0)||1;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296;};};
 K.pick=(r,arr)=>arr[Math.floor(r()*arr.length)];
 
@@ -1015,7 +1015,7 @@ const receipt=o=>({title:'Receipt \u2014 '+o.code,meta:[['Date',fmtDate(o.date)+
  totals:[['Subtotal',money(gross(o))]].concat(+o.disc?[['Discount','-'+money(o.disc)]]:[],[['Total',money(net(o)),1],['Paid',money(o.paid)],[o.payer?'Billed to '+payerName(o):'Balance',money(bal(o))]]),
  foot:'Ask for your results with request no. '+o.code});
 const takePay=(o,after)=>K.formModal({title:'Take payment \u2014 '+pname(o.patientId)+' ('+o.code+')',saveLabel:'Record payment',
- fields:[{k:'amount',l:'Amount (GH\u20B5)',t:'number',step:'0.01',def:bal(o),req:1},{k:'method',l:'Method',t:'select',opts:o.payer?['Insurance payment','Cash','Mobile Money','Card','Bank transfer']:['Cash','Mobile Money','Card'],blank:false}],
+ fields:[{k:'amount',l:'Amount ('+K.cur()+')',t:'number',step:'0.01',def:bal(o),req:1},{k:'method',l:'Method',t:'select',opts:o.payer?['Insurance payment','Cash','Mobile Money','Card','Bank transfer']:['Cash','Mobile Money','Card'],blank:false}],
  onSave:x=>{if(!(x.amount>0)){K.toast('Enter an amount','bad');return false;}
   o.paid=(+o.paid||0)+x.amount;o.payments=(o.payments||[]).concat([{date:today(),amount:x.amount,method:x.method,by:me()}]);K.save();
   K.log('Payment '+money(x.amount)+' \u2014 '+o.code+' '+pname(o.patientId));if(after)after();K.showReceipt(receipt(o));}});
@@ -1042,8 +1042,8 @@ function requestModal(o0,pid,after){
   depts.map(d=>'<div class="tg"><div style="font-weight:700;font-size:12.5px;color:var(--muted);margin:10px 0 4px;text-transform:uppercase;letter-spacing:.04em">'+esc(d)+'</div>'+
    tests.filter(t=>t.dept===d).map(t=>'<label class="trow" data-name="'+esc((t.name+' '+t.code).toLowerCase())+'" style="display:flex;gap:10px;align-items:center;padding:5px 2px;border-bottom:1px solid var(--line);cursor:pointer"><input type="checkbox" value="'+t.id+'"'+(sel.has(t.id)?' checked':'')+'><span style="flex:1">'+esc(t.name)+' <small class="muted">'+esc(t.code)+'</small></span><b>'+money(t.price)+'</b></label>').join('')+'</div>').join('')+
   '</div></div>'+
-  '<label class="fld"><span>Discount (GH\u20B5)</span><input name="disc" type="number" step="0.01" min="0" value="'+esc(o0?o0.disc||0:0)+'"></label>'+
-  (o0?'':'<label class="fld"><span>Paid now (GH\u20B5)</span><input name="paid" type="number" step="0.01" min="0" value="0"></label><label class="fld"><span>Method</span><select name="method"><option>Cash</option><option>Mobile Money</option><option>Card</option></select></label>')+
+  '<label class="fld"><span>Discount ('+K.cur()+')</span><input name="disc" type="number" step="0.01" min="0" value="'+esc(o0?o0.disc||0:0)+'"></label>'+
+  (o0?'':'<label class="fld"><span>Paid now ('+K.cur()+')</span><input name="paid" type="number" step="0.01" min="0" value="0"></label><label class="fld"><span>Method</span><select name="method"><option>Cash</option><option>Mobile Money</option><option>Card</option></select></label>')+
   '<div class="fld full"><div class="strip" data-tot></div></div></form>';
  const m=K.modal({title:o0?'Change tests \u2014 '+o0.code:'New request',wide:true,body,noFocus:!!o0,buttons:[{l:'Cancel'},{l:o0?'Save changes':'Save request',cls:'pri',fn:w=>save(w)}],
   onOpen:w=>{
@@ -1345,7 +1345,7 @@ const VIEWS={
    defaults:()=>({pct:10,active:'yes'}),before:v=>{v.pct=+v.pct||0;return v;},
    summary:rows=>K.strip([['Doctors',rows.length],['Requests this month',T('orders').filter(o=>o.refId&&!o.cancelled&&o.date>=from).length],['Commission earned this month',money(sum(rows,x=>refEarned(x.id,from)))],['Owed in total',money(sum(rows,x=>Math.max(0,refEarned(x.id)-refPaid(x.id))))]]),
    actions:[{a:'s',l:'Statement',fn:x=>statement(x)},{a:'p',l:'Pay commission',show:x=>refEarned(x.id)-refPaid(x.id)>0.005,fn:(x,paint)=>K.formModal({title:'Pay commission \u2014 '+x.name,saveLabel:'Record payment',
-     fields:[{k:'amount',l:'Amount (GH\u20B5)',t:'number',step:'0.01',req:1,def:(refEarned(x.id)-refPaid(x.id)).toFixed(2)},{k:'method',l:'Method',t:'select',opts:['Cash','Mobile Money','Bank transfer'],blank:false},{k:'note',l:'Note',ph:'e.g. December commission'}],
+     fields:[{k:'amount',l:'Amount ('+K.cur()+')',t:'number',step:'0.01',req:1,def:(refEarned(x.id)-refPaid(x.id)).toFixed(2)},{k:'method',l:'Method',t:'select',opts:['Cash','Mobile Money','Bank transfer'],blank:false},{k:'note',l:'Note',ph:'e.g. December commission'}],
      onSave:v=>{if(!(v.amount>0)){K.toast('Enter an amount','bad');return false;}add('payouts',{refId:x.id,date:today(),amount:v.amount,method:v.method,note:v.note,by:me()});K.log('Commission paid '+money(v.amount)+' \u2014 '+x.name);paint();}})}]});
   function statement(x){
    let mon=today().slice(0,7);
@@ -1373,7 +1373,7 @@ const VIEWS={
     cols:[{l:'Test',f:t=>'<b>'+esc(t.name)+'</b><span class="sub2">'+esc(t.code)+' \u00B7 '+(t.kind==='report'?'written report':paramsOf(t).length+' result'+(paramsOf(t).length===1?'':'s'))+'</span>'},{l:'Department',k:'dept'},{l:'Sample',k:'sample'},
      {l:'Ready in',cls:'num',f:t=>(+t.tat||0)+' h'},{l:'Price',cls:'num',f:t=>money(t.price)},{l:'',f:t=>t.active==='no'?badge('Not offered','mute'):''}],
     fields:[{k:'name',l:'Test name',req:1,w:'full'},{k:'code',l:'Short code',req:1,ph:'e.g. FBC'},{k:'dept',l:'Department',t:'select',opts:DEPTS,blank:false},{k:'sample',l:'Sample',t:'select',opts:SAMPLES,blank:false,hint:'None = imaging, ECG and other tests done on the patient'},
-     {k:'price',l:'Price (GH\u20B5)',t:'number',step:'0.01',req:1},{k:'tat',l:'Promised in (hours)',t:'number',min:0,hint:'Requests past this time are flagged overdue'},
+     {k:'price',l:'Price ('+K.cur()+')',t:'number',step:'0.01',req:1},{k:'tat',l:'Promised in (hours)',t:'number',min:0,hint:'Requests past this time are flagged overdue'},
      {k:'kind',l:'Result type',t:'select',opts:[{v:'lab',l:'Results with normal ranges'},{v:'report',l:'Written report (imaging, ECG)'}],blank:false},{k:'active',l:'Offered',t:'select',opts:[{v:'yes',l:'Yes'},{v:'no',l:'No'}],blank:false},
      {k:'params',l:'Results and normal ranges (one per line)',t:'textarea',hint:'Name | unit | normal range | choices. Examples:  WBC | x10^9/L | 4.0-11.0    Haemoglobin | g/dL | M 13-17; F 12-15    HBsAg | | Negative | Negative, Positive'},
      {k:'template',l:'Report template (for written reports)',t:'textarea',hint:'Pre-filled for the scientist or radiologist to edit'}],
