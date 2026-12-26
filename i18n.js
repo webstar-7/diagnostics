@@ -31,16 +31,18 @@
     if (!k || !/[A-Za-z]/.test(k)) return null;
     if (dict[k] != null) return dict[k];
     var i, m;
-    for (i = 0; i < PATTERNS.length; i++) { m = k.match(PATTERNS[i][0]); if (m) return PATTERNS[i][1](m, tr); }
+    for (i = 0; i < PATTERNS.length; i++) { m = k.match(PATTERNS[i][0]); if (m) { var r = PATTERNS[i][1](m, tr); if (r != null) return r; } }
     // "Label:" and "Label …"
     m = k.match(/^(.*?)(\s*[:…])$/); if (m && dict[m[1]] != null) return dict[m[1]] + (m[2] === ':' ? ' :' : m[2]);
-    // "Part · part · part"
+    // "Label (" with the currency in the next element, and "Label (5)"
+    m = k.match(/^(.+?) \(((\d+)\))?$/); if (m) { var b = tr(m[1]); if (b != null) return b + ' (' + (m[2] || ''); }
     // "Part · part · part", "Heading — detail" and "+ Add …": translate each piece on its own
     var seps = [' \u00B7 ', ' \u2014 ', ', '];
     for (i = 0; i < seps.length; i++) {
       if (k.indexOf(seps[i]) > 0) {
-        var any = false, all = true, parts = k.split(seps[i]).map(function (p) { var x = tr(p); if (x != null) any = true; else if (/[a-z]{3}/.test(p)) all = false; return x != null ? x : p; });
-        if (seps[i] === ', ' ? (any && all) : any) return parts.join(seps[i]);   // a list only if every item is known
+        // the pieces left in English may only be names, codes or numbers, never ordinary words
+        var any = false, all = true, parts = k.split(seps[i]).map(function (p) { var x = tr(p); if (x != null) any = true; else if (/(^|\s)[a-z]{3,}/.test(p)) all = false; return x != null ? x : p; });
+        if (any && all) return parts.join(seps[i]);
       }
     }
     m = k.match(/^\+ (.+)$/); if (m) { var a = tr(m[1]); if (a != null) return '+ ' + a; }
