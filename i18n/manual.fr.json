@@ -1,0 +1,351 @@
+{
+ "top": "Administrator",
+ "product": "Diagnostics",
+ "sections": [
+  {
+   "id": "setup",
+   "t": "Configurer votre centre (dans cet ordre)",
+   "who": [
+    "top"
+   ],
+   "open": true,
+   "jump": "Mise en route",
+   "body": [
+    [
+     "ol",
+     [
+      "Vérifiez votre nom, votre téléphone et votre adresse, et ajoutez votre logo, dans Réglages. Ils s’impriment sur chaque compte rendu et chaque reçu. {go:settings|Ouvrir les Réglages}",
+      "Ouvrez <b>Configuration du laboratoire</b> → <b>Catalogue des analyses</b>. Les analyses courantes y sont déjà, avec des valeurs normales habituelles : fixez <b>vos prix</b>, ajustez les valeurs à vos automates et méthodes, décochez les analyses que vous ne proposez pas et ajoutez celles qui manquent. {go:setup}",
+      "Dans <b>Configuration du laboratoire</b> → <b>Réglages du compte rendu</b>, ajoutez votre adresse et une remarque en bas de chaque compte rendu (ex. votre numéro d’agrément), et choisissez si les patients qui paient eux-mêmes doivent régler avant la remise de leur compte rendu.",
+      "Ajoutez les médecins et établissements qui vous envoient des patients, avec leur commission, dans <b>Médecins prescripteurs</b>. {go:refs}",
+      "Ajoutez les assureurs et entreprises que vous facturez dans <b>Configuration du laboratoire</b> → <b>Assureurs et entreprises</b>.",
+      "Créez les identifiants dans Réglages → Utilisateurs : <b>Accueil</b> pour la réception et la caisse, <b>Biologiste</b> pour les biologistes, échographistes et manipulateurs radio qui saisissent les résultats, <b>Validateur</b> pour le biologiste ou radiologue senior qui vérifie et signe les résultats. {go:settings|Ouvrir les Réglages}",
+      "Saisissez vos réactifs et consommables dans <b>Réactifs et stock</b>. {go:stock}"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "screens",
+   "t": "Ce que fait chaque écran",
+   "jump": "Écrans",
+   "body": [
+    [
+     "screens",
+     [
+      [
+       "dashboard",
+       "Vue d’ensemble",
+       "Demandes du jour, analyses en cours et en retard, résultats prêts, sommes encaissées, stock à surveiller."
+      ],
+      [
+       "work",
+       "Liste de travail",
+       "Chaque demande en cours, du prélèvement à la remise : prélever, saisir les résultats, valider, remettre."
+      ],
+      [
+       "orders",
+       "Demandes et facturation",
+       "Chaque demande avec sa facture : paiements, reçus, étiquettes, comptes rendus, assurance."
+      ],
+      [
+       "patients",
+       "Patients",
+       "Dossiers patients avec toutes les analyses et comptes rendus passés."
+      ],
+      [
+       "refs",
+       "Médecins prescripteurs",
+       "Qui vous envoie des patients, leurs commissions, relevés et versements."
+      ],
+      [
+       "setup",
+       "Configuration du laboratoire",
+       "Catalogue et prix des analyses, valeurs normales, modèles de comptes rendus, assureurs, réglages du compte rendu."
+      ],
+      [
+       "stock",
+       "Réactifs et stock",
+       "Kits, tubes et réactifs : ce qui reste, ce qu’il faut recommander, ce qui expire bientôt."
+      ],
+      [
+       "sms",
+       "Messages",
+       "SMS « résultats prêts » et messages aux patients et médecins."
+      ],
+      [
+       "settings",
+       "Réglages",
+       "Informations, logo, identifiants du personnel, SMS et nom d’expéditeur, votre formule."
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "visit",
+   "t": "Un patient, de l’arrivée aux résultats",
+   "jump": "La visite d’un patient",
+   "body": [
+    [
+     "ol",
+     [
+      "Accueil : <b>+ Nouvelle demande</b>. Choisissez le patient (ou <b>+ Nouveau patient</b>), qui l’a adressé, qui paie (le patient ou un assureur), et cochez les analyses de son bon de demande. Le total se calcule au fil des cases cochées. Saisissez ce qu’il a payé, enregistrez, puis imprimez le reçu. {go:work}",
+      "Prélèvements : dans la <b>Liste de travail</b>, touchez <b>Prélever</b>. Chaque type d’échantillon (sang EDTA, sérum, urines…) reçoit son numéro et une étiquette code-barres : collez-la sur le tube. Les examens d’imagerie et les ECG n’ont pas d’échantillon et passent directement à <b>Au laboratoire</b>.",
+      "Laboratoire : touchez <b>Saisir les résultats</b>. Tapez chaque résultat : la valeur normale s’affiche à côté, et les résultats hors norme sont signalés <b>Haut</b>, <b>Bas</b> ou <b>Anormal</b> dès la saisie. Pour l’imagerie et les ECG, modifiez le compte rendu prérempli et rédigez la conclusion. Touchez <b>Envoyer pour validation</b>.",
+      "Validateur : touchez <b>Valider</b>, vérifiez chaque résultat, corrigez si besoin, puis <b>Valider</b>, ou <b>Renvoyer</b> avec une remarque s’il faut refaire quelque chose.",
+      "Accueil : quand une demande est dans <b>Prêt à remettre</b>, touchez <b>Remettre</b>. Le compte rendu s’imprime, et le patient et le médecin prescripteur peuvent être prévenus par SMS que les résultats sont prêts."
+     ]
+    ],
+    [
+     "tip",
+     "Scannez une étiquette (ou tapez le numéro de demande) dans la recherche de la Liste de travail et appuyez sur Entrée pour ouvrir directement la demande."
+    ],
+    [
+     "tip",
+     "Les SMS disent seulement que les résultats sont prêts. Les résultats eux-mêmes ne sont jamais envoyés par SMS."
+    ]
+   ]
+  },
+  {
+   "id": "money",
+   "t": "Paiements, assurance et rétention des résultats",
+   "jump": "Paiements",
+   "body": [
+    [
+     "ol",
+     [
+      "Paiement partiel ? Le solde apparaît sur la carte de la Liste de travail et dans <b>Demandes et facturation</b> → <b>Dû par le patient</b>. Touchez <b>Encaisser</b> quand il paie. {go:orders}",
+      "Si <b>Retenir les résultats jusqu’au paiement</b> est activé, le compte rendu d’un patient qui paie lui-même ne peut être ni imprimé ni remis tant que le solde n’est pas réglé. L’administrateur peut tout de même remettre si nécessaire.",
+      "Les demandes facturées à un assureur ou une entreprise apparaissent dans <b>Assurance</b>. Dans <b>Configuration du laboratoire</b> → <b>Assureurs et entreprises</b>, touchez <b>Liste des réclamations</b> pour imprimer tout ce qu’ils doivent, et enregistrez leur paiement avec <b>Encaisser</b> à réception.",
+      "Mauvaise analyse cochée ? Avant tout prélèvement, utilisez <b>Modifier les analyses</b> sur la demande. L’administrateur peut annuler une demande qui n’a encore aucun résultat."
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "refs",
+   "t": "Médecins prescripteurs et commissions",
+   "who": [
+    "top"
+   ],
+   "jump": "Commissions",
+   "body": [
+    [
+     "ol",
+     [
+      "Chaque médecin prescripteur a un taux de commission, calculé sur le montant facturé après remise. Le taux en vigueur au moment de la demande est conservé : le modifier plus tard ne change pas les demandes passées. {go:refs}",
+      "<b>Relevé</b> affiche les prescriptions et commissions d’un mois. Imprimez-le pour le médecin.",
+      "<b>Verser la commission</b> enregistre ce que vous lui avez payé. <b>Dû au prescripteur</b> montre ce qui reste à payer."
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "catalogue",
+   "t": "Analyses, valeurs normales et modèles de comptes rendus",
+   "who": [
+    "top",
+    "Approver"
+   ],
+   "jump": "Catalogue des analyses",
+   "body": [
+    [
+     "p",
+     "Chaque analyse liste ses résultats, un par ligne : <b>Nom | unité | valeurs normales | choix</b>."
+    ],
+    [
+     "ul",
+     [
+      "<b>WBC | x10^9/L | 4.0-11.0</b> : un nombre avec un intervalle.",
+      "<b>Haemoglobin (Hb) | g/dL | M 13.0-17.0; F 12.0-15.0</b> : des intervalles différents pour les hommes et les femmes.",
+      "<b>Total cholesterol | mmol/L | &lt;5.2</b> ou <b>HDL | mmol/L | &gt;1.0</b> : seulement une limite haute ou basse.",
+      "<b>HBsAg | | Negative | Negative, Positive</b> : une liste déroulante ; toute réponse autre que la normale est signalée Anormal.",
+      "<b>ABO group | | | A, B, AB, O</b> : une liste déroulante sans réponse normale, jamais signalée."
+     ]
+    ],
+    [
+     "p",
+     "L’imagerie, les radiographies et les ECG sont des <b>comptes rendus rédigés</b> : définissez le modèle de départ du radiologue ou de l’échographiste. <b>Délai promis (heures)</b> est votre délai de rendu ; les analyses qui le dépassent sont signalées en retard."
+    ],
+    [
+     "tip",
+     "Les demandes gardent les valeurs normales avec lesquelles elles ont été faites : modifier une valeur plus tard ne change jamais un ancien compte rendu."
+    ]
+   ]
+  },
+  {
+   "id": "stock",
+   "t": "Réactifs et stock",
+   "jump": "Stock",
+   "body": [
+    [
+     "ol",
+     [
+      "Ajoutez chaque kit, réactif et consommable avec sa quantité, son seuil de réapprovisionnement et sa date de péremption. {go:stock}",
+      "<b>Réceptionner</b> à chaque livraison ; <b>Utiliser</b> quand vous en sortez, qu’il expire ou qu’il est endommagé.",
+      "Les articles en stock faible ou qui expirent dans les 30 jours apparaissent dans la Vue d’ensemble et sous <b>Stock faible</b> et <b>Périmé ou bientôt périmé</b>."
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "signin",
+   "t": "Connexion et mot de passe",
+   "body": [
+    [
+     "ol",
+     [
+      "Les <b>propriétaires</b> se connectent avec leur e-mail et le mot de passe envoyé par NYANSATEK. Le <b>personnel</b> se connecte avec le nom d’utilisateur donné par le propriétaire (par exemple <b>lab.kofi</b>).",
+      "À la première connexion, vous devez choisir votre propre mot de passe. Utilisez au moins 8 caractères et ne le partagez pas : tout ce que vous faites est enregistré à votre nom.",
+      "Oublié ? Les propriétaires touchent <b>Mot de passe oublié ?</b> sur la page de connexion et suivent l’e-mail. Le personnel demande au propriétaire, qui le réinitialise depuis Réglages → Utilisateurs.",
+      "Pour changer de mot de passe à tout moment : Réglages → <b>Changer mon mot de passe</b>. {go:settings|Ouvrir les Réglages}",
+      "Vous gérez plusieurs entreprises avec le même identifiant ? Réglages → <b>Changer d’entreprise</b>."
+     ]
+    ]
+   ],
+   "jump": "Connexion"
+  },
+  {
+   "id": "users",
+   "t": "Identifiants et rôles du personnel",
+   "who": [
+    "top"
+   ],
+   "body": [
+    [
+     "p",
+     "Donnez à chaque membre du personnel son propre identifiant. Chaque rôle ne voit que les écrans dont il a besoin : l’argent et les dossiers restent protégés."
+    ],
+    [
+     "ol",
+     [
+      "Allez dans Réglages → <b>Utilisateurs</b> → <b>Ajouter un utilisateur</b>. {go:settings|Ouvrir les Réglages}",
+      "Saisissez son nom complet, un nom d’utilisateur (lettres et chiffres, ex. <b>lab.kofi</b>), son rôle et un mot de passe temporaire.",
+      "Donnez-lui le nom d’utilisateur et le mot de passe temporaire. Il choisira son propre mot de passe à sa première connexion.",
+      "Quelqu’un part ? Touchez <b>Modifier</b> à côté de son nom et mettez <b>Peut se connecter</b> sur <b>Non</b>. Son travail passé reste enregistré.",
+      "Quelqu’un a oublié son mot de passe ? Touchez <b>Réinitialiser le mot de passe</b> et donnez-lui un nouveau mot de passe temporaire."
+     ]
+    ]
+   ],
+   "jump": "Identifiants du personnel"
+  },
+  {
+   "id": "logo",
+   "t": "Votre logo et les informations de l’entreprise",
+   "who": [
+    "top"
+   ],
+   "body": [
+    [
+     "ol",
+     [
+      "Allez dans Réglages. {go:settings|Ouvrir les Réglages}",
+      "Dans <b>Informations sur l’entreprise</b>, vérifiez le nom, le téléphone et l’adresse. Ils s’impriment sur chaque reçu.",
+      "Dans <b>Logo</b>, touchez <b>Ajouter un logo</b> et choisissez votre logo. Un logo carré sur fond blanc ou transparent rend le mieux (PNG ou JPG).",
+      "Votre logo apparaît désormais sur les reçus, factures et impressions, et dans le menu à gauche.",
+      "Dans <b>Pays et monnaie</b>, le propriétaire choisit le pays et la monnaie de l’entreprise : tous les montants de l’application s’affichent dans cette monnaie."
+     ]
+    ]
+   ],
+   "jump": "Logo"
+  },
+  {
+   "id": "sms",
+   "t": "SMS et votre nom d’expéditeur",
+   "body": [
+    [
+     "tip",
+     "Les SMS aux clients ne sont disponibles que pour les entreprises au Ghana pour le moment. Ailleurs, l’application fonctionne normalement, sans SMS."
+    ],
+    [
+     "p",
+     "Au Ghana, l’application envoie automatiquement des SMS à vos clients aux bons moments, et le propriétaire peut envoyer un message à tout un groupe d’un coup."
+    ],
+    [
+     "ol",
+     [
+      "Les <b>SMS automatiques</b> partent tout seuls (voir la liste dans Réglages → SMS). Le propriétaire peut désactiver chacun d’eux. {go:settings|Ouvrir les Réglages}",
+      "<b>Messages</b> envoie un SMS, ou le même SMS à tout un groupe. Tapez le message, ou touchez un message prêt à l’emploi : <b>{name}</b> est remplacé par le prénom de chaque personne. {go:sms|Ouvrir Messages}",
+      "La boîte d’envoi montre chaque SMS : <b>Envoyé</b>, <b>En attente d’internet</b> (il part dès le retour de la connexion) ou <b>Échec</b> (pointez dessus pour voir pourquoi, ex. un mauvais numéro).",
+      "Réglages → SMS indique combien de SMS vous avez utilisés ce mois-ci. Votre formule comprend 1 000 SMS par mois ; au-delà, chaque SMS est facturé 0,05 GH₵. Un long message compte pour 2 SMS ou plus."
+     ]
+    ],
+    [
+     "h",
+     "Envoyer sous votre propre nom"
+    ],
+    [
+     "p",
+     "Tant que votre nom d’expéditeur n’est pas approuvé, vos SMS viennent de <b>NYANSATEK</b>. Pour envoyer sous le nom de votre entreprise (propriétaires uniquement) :"
+    ],
+    [
+     "ol",
+     [
+      "Réglages → SMS → tapez le nom souhaité dans <b>Nom d’expéditeur demandé</b> : 3 à 11 lettres ou chiffres, ex. le nom de votre entreprise ou ses initiales. {go:settings|Ouvrir les Réglages}",
+      "Touchez <b>Demander ce nom d’expéditeur</b>. NYANSATEK est prévenu immédiatement.",
+      "Touchez <b>Imprimer la lettre d’autorisation</b>. Elle est pré-remplie : imprimez-la sur votre papier à en-tête, signez-la et apposez votre cachet.",
+      "Envoyez à NYANSATEK, sur WhatsApp au +233 536 340 578 : la lettre signée, la preuve d’immatriculation de votre entreprise et la pièce d’identité du signataire.",
+      "Les opérateurs mobiles l’approuvent, généralement en quelques jours ouvrés. Réglages affiche alors <b>approuvé et utilisé</b>, et vos SMS portent votre nom."
+     ]
+    ],
+    [
+     "tip",
+     "Choisissez un nom qui vous désigne clairement. Un simple mot courant (comme PHARMACIE ou ÉGLISE) est généralement refusé."
+    ]
+   ],
+   "jump": "SMS et nom d’expéditeur"
+  },
+  {
+   "id": "offline",
+   "t": "Pas d’internet ? Continuez à travailler",
+   "body": [
+    [
+     "p",
+     "Tout est enregistré sur cet appareil comme en ligne : le travail ne s’arrête jamais quand le réseau coupe."
+    ],
+    [
+     "ol",
+     [
+      "Regardez le voyant en haut à droite : <b>Enregistré en ligne</b> signifie que tout est en sécurité en ligne.",
+      "<b>Hors ligne</b> signifie que vous pouvez continuer : vos modifications attendent sur cet appareil et partent toutes seules au retour d’internet. Les SMS attendent aussi.",
+      "Ne videz pas le navigateur et ne vous déconnectez pas tant que des modifications attendent, sinon elles seront perdues.",
+      "Travaillez sur plusieurs appareils à la fois (un téléphone et l’ordinateur du bureau, par exemple) : chacun se met à jour en quelques secondes.",
+      "Réglages → <b>Télécharger une copie</b> enregistre une sauvegarde de toutes vos données quand vous le souhaitez. {go:settings|Ouvrir les Réglages}",
+      "Installez-la comme une application : Réglages → <b>Ajouter au bureau</b> (ou « Installer / Ajouter à l’écran d’accueil » de votre navigateur)."
+     ]
+    ]
+   ],
+   "jump": "Pas d’internet"
+  },
+  {
+   "id": "plan",
+   "t": "Votre formule et son renouvellement",
+   "who": [
+    "top"
+   ],
+   "body": [
+    [
+     "ol",
+     [
+      "Réglages → <b>Votre formule</b> affiche votre formule et la date jusqu’à laquelle elle est payée. {go:settings|Ouvrir les Réglages}",
+      "Touchez <b>Renouveler</b> et payez par Mobile Money ou carte. Payer en avance ajoute un mois (ou une année) complet à votre date actuelle : aucun jour n’est perdu.",
+      "Vous recevez des rappels à l’approche de la date. Si elle est dépassée, la connexion s’arrête jusqu’au renouvellement, mais vos données restent en sécurité."
+     ]
+    ]
+   ],
+   "jump": "Votre formule"
+  },
+  {
+   "id": "help",
+   "t": "Obtenir de l’aide",
+   "body": [
+    [
+     "p",
+     "Appelez NYANSATEK ou écrivez-nous sur WhatsApp au <b>+233 536 340 578</b>. La personne qui vous a vendu l’application est aussi là pour vous aider à démarrer et à former votre personnel."
+    ]
+   ],
+   "jump": "Aide"
+  }
+ ]
+}
